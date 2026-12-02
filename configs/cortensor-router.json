@@ -1,0 +1,44 @@
+{
+  "action_policy": {
+    "allow_read_only_without_prompt": true,
+    "default_action": "require_confirm",
+    "mode": "auto",
+    "rules": []
+  },
+  "agents": {
+    "sentinel": {
+      "default_channel": "console",
+      "name": "sentinel",
+      "provider": "cortensor",
+      "role": "release-readiness-auditor",
+      "system_prompt": "You are Cortensor Release Sentinel running against a direct Cortensor Router v2 completions node on OpenMinion 0.1."
+    }
+  },
+  "enabled_channels": ["console"],
+  "gateway": {
+    "api_turn_timeout_seconds": 300
+  },
+  "providers": {
+    "cortensor": {
+      "api_key": "",
+      "api_key_env": "CORTENSOR_API_KEY",
+      "api_mode": "cortensor_completion",
+      "base_url": "http://127.0.0.1:5010/api/v2/completions",
+      "model": "gpt-oss-20b",
+      "session_id": 1,
+      "session_ids": [1, 2],
+      "session_pool": "auto",
+      "session_retry_rounds": 2,
+      "timeout_seconds": 300,
+      "tool_call_strategy": "fallback"
+    }
+  },
+  "runtime": {
+    "agent_loop_max_steps": 10,
+    "daemon_auto_start": false,
+    "demo_mode": false,
+    "memory_enabled": true,
+    "process_mode": "in_process",
+    "telemetry_enabled": true
+  }
+}
